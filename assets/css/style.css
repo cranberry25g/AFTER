@@ -13,3 +13,232 @@
 .modal{display:none;position:fixed;inset:0;z-index:50;align-items:center;justify-content:center;padding:20px}.modal.is-open{display:flex}.modal-backdrop{position:absolute;inset:0;background:rgba(4,2,4,.82);backdrop-filter:blur(8px)}.modal-card{position:relative;width:min(520px,100%);padding:45px;background:linear-gradient(145deg,#2a1320,#130a10);border:1px solid rgba(213,138,158,.3);box-shadow:0 25px 100px #000}.modal-close{position:absolute;right:18px;top:12px;background:none;border:0;color:#e8cbd5;font-size:28px;cursor:pointer}.modal-card h2{font:48px var(--serif);margin:12px 0}.modal-meta{color:var(--pink);font-size:10px;letter-spacing:1px}.modal-card>p:last-of-type{color:#c0abb4}.modal-purpose{display:inline-block;padding:7px 12px;border:1px solid var(--line);font-size:9px;color:var(--pink);margin-top:10px}
 @media(max-width:850px){.main-nav{gap:16px}.main-nav a{font-size:8px}.section-wrap{padding:95px 8%}.hero{padding-left:9%}.hero-side-note{right:3%}.intro-grid{gap:5%}.member-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){.site-header{height:68px;padding:0 6%}.wordmark{font-size:29px}.menu-toggle{display:block;margin-left:auto;margin-right:15px}.main-nav{display:none;position:absolute;top:68px;left:0;right:0;background:#160b11;padding:25px 7%;flex-direction:column;border-bottom:1px solid var(--line)}.main-nav.open{display:flex}.main-nav a{font-size:10px}.header-cta{font-size:8px;padding:9px}.hero{min-height:720px;height:92vh;padding:100px 8% 70px}.hero h1{font-size:clamp(68px,17vw,100px)}.orb-one{width:360px;height:360px;right:-30%;top:25%}.hero-stamp{right:8%;bottom:20%;font-size:36px}.hero-side-note{display:none}.intro-grid{grid-template-columns:1fr;gap:20px;padding:50px 0 65px}.intro-text{padding:0}.section-heading{display:block;padding:45px 0 35px}.section-heading>p{margin-top:20px}.steps{grid-template-columns:1fr}.step,.step+.step{padding:25px 0;border-left:0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}.step-icon{margin:12px 0}.manifesto{min-height:500px;padding:85px 8%}.manifesto h2{font-size:75px}.manifesto-caption{right:8%;font-size:7px}.member-grid{grid-template-columns:1fr}.member-tools{flex-direction:column}.search-box{width:100%}.site-footer{flex-wrap:wrap;padding:30px 7%}.site-footer p{order:3;width:100%}.modal-card{padding:35px 25px}.faq-list{margin:0}.join{padding:95px 20px}}
+
+
+/* ==============================
+   AFTER MEMBER IMAGE SYSTEM
+============================== */
+
+/* 멤버 카드 */
+.member-card {
+  padding: 0;
+  min-height: auto;
+}
+
+.member-card:after {
+  pointer-events: none;
+}
+
+.member-image-wrap {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(145deg, #351522, #160b11);
+}
+
+.member-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .5s ease;
+}
+
+.member-card:hover .member-image {
+  transform: scale(1.045);
+}
+
+/* 이미지가 없을 때 */
+.image-fallback,
+.member-image-wrap.no-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at center, rgba(173,58,92,.22), transparent 65%),
+    linear-gradient(145deg, #351522, #160b11);
+  color: rgba(213,138,158,.65);
+}
+
+.member-image-wrap.no-image {
+  gap: 5px;
+}
+
+.image-fallback span,
+.member-image-wrap.no-image span {
+  font: 42px var(--serif);
+  letter-spacing: 4px;
+}
+
+.image-fallback small,
+.member-image-wrap.no-image small {
+  font-size: 7px;
+  letter-spacing: 2px;
+}
+
+/* 카드 텍스트 */
+.member-card-info {
+  position: relative;
+  padding: 22px 24px 26px;
+}
+
+.member-card-info .member-label {
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: var(--pink);
+}
+
+.member-card-info h3 {
+  font: 32px var(--serif);
+  margin: 10px 0 4px;
+}
+
+.member-card-info p {
+  font-size: 11px;
+  color: #aa939e;
+  margin: 0;
+  padding-right: 20px;
+}
+
+.member-card-info .member-arrow {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  color: var(--pink);
+}
+
+/* 상세 프로필 모달 */
+.member-modal-card {
+  width: min(850px, 100%);
+  padding: 0;
+  overflow: hidden;
+}
+
+.modal-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  min-height: 470px;
+}
+
+.modal-image-wrap {
+  position: relative;
+  min-height: 470px;
+  overflow: hidden;
+  background: #1b0d14;
+}
+
+.modal-image-wrap img {
+  width: 100%;
+  height: 100%;
+  min-height: 470px;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+.modal-image-wrap .image-fallback {
+  position: absolute;
+  inset: 0;
+  min-height: 470px;
+  gap: 8px;
+}
+
+.modal-info {
+  padding: 65px 42px 45px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.modal-info h2 {
+  font: 48px var(--serif);
+  margin: 12px 0;
+}
+
+.modal-info .modal-meta {
+  color: var(--pink);
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin: 0 0 25px;
+}
+
+.modal-info #modalBio {
+  color: #c0abb4;
+  font-size: 12px;
+  line-height: 2;
+  white-space: pre-line;
+}
+
+.modal-info .modal-purpose {
+  margin-top: 18px;
+}
+
+.member-modal-card .modal-close {
+  z-index: 3;
+}
+
+/* 모바일 */
+@media(max-width:650px) {
+  .member-card {
+    display: grid;
+    grid-template-columns: 115px minmax(0, 1fr);
+    min-height: 155px;
+  }
+
+  .member-image-wrap {
+    height: 100%;
+    min-height: 155px;
+    aspect-ratio: auto;
+  }
+
+  .member-card-info {
+    padding: 20px 18px;
+    align-self: center;
+  }
+
+  .member-card-info h3 {
+    font-size: 27px;
+    margin: 9px 0 5px;
+  }
+
+  .member-card-info .member-arrow {
+    right: 15px;
+    bottom: 13px;
+  }
+
+  .member-modal-card {
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-image-wrap {
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .modal-image-wrap img {
+    min-height: 0;
+    height: 100%;
+  }
+
+  .modal-image-wrap .image-fallback {
+    min-height: 0;
+  }
+
+  .modal-info {
+    padding: 30px 25px 35px;
+  }
+
+  .modal-info h2 {
+    font-size: 40px;
+  }
+}
