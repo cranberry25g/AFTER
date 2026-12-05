@@ -15,7 +15,7 @@ window.AFTER_MEMBERS = [
     purpose: "원나잇",
     tag: "TOP",
     position: "TOP",
-    image: "assets/images/members/seungmok.jpg"
+    image: "assets/images/members/seungmok.png"
   },
   {
     id: "member-02",
