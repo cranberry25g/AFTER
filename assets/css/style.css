@@ -242,3 +242,28 @@
     font-size: 40px;
   }
 }
+
+/* AFTER POSITION FILTER */
+
+.member-filters {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.member-filters select {
+  min-width: 145px;
+}
+
+@media(max-width:650px) {
+  .member-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .member-filters select {
+    min-width: 0;
+    width: 100%;
+  }
+}
