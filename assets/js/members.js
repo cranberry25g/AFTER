@@ -8,14 +8,14 @@
 window.AFTER_MEMBERS = [
   {
     id: "member-01",
-    name: "김도윤",
-    age: "29",
-    role: "낯선 밤에 익숙한 남자.",
-    bio: "캐릭터 소개",
-    purpose: "CASUAL ENCOUNTER",
-    tag: "ACTIVE",
+    name: "강승목",
+    age: "32",
+    role: "여기에 비디엣셈 취향",
+    bio: "하루만. 이후 연락은 X",
+    purpose: "원나잇",
+    tag: "TOP",
     position: "TOP",
-    image: "assets/images/members/doyoon.jpg"
+    image: "assets/images/members/seungmok.jpg"
   },
   {
     id: "member-02",
