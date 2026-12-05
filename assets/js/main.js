@@ -3,6 +3,7 @@
   const grid = document.getElementById('memberGrid');
   const search = document.getElementById('memberSearch');
   const filter = document.getElementById('memberFilter');
+  const positionFilter = document.getElementById('memberPositionFilter');
   const modal = document.getElementById('memberModal');
   const members = window.AFTER_MEMBERS || [];
 
@@ -82,21 +83,31 @@
 
     const term = search ? search.value.trim().toLowerCase() : '';
     const selected = filter ? filter.value : 'all';
+    const selectedPosition = positionFilter
+  ? positionFilter.value
+  : 'all';
 
-    const list = members.filter(m => {
-      const text = [
-        m.name,
-        m.role,
-        m.bio,
-        m.purpose,
-        m.tag
-      ].join(' ').toLowerCase();
+    
+const list = members.filter(m => {
+  const text = [
+    m.name,
+    m.role,
+    m.bio,
+    m.purpose,
+    m.tag,
+    m.position
+  ].join(' ').toLowerCase();
 
-      const tag = String(m.tag || '').toLowerCase();
+  const tag = String(m.tag || '').toLowerCase();
+  const position = String(m.position || '').toLowerCase();
 
-      return (!term || text.includes(term)) &&
-        (selected === 'all' || tag === selected);
-    });
+  return (
+    (!term || text.includes(term)) &&
+    (selected === 'all' || tag === selected) &&
+    (selectedPosition === 'all' || position === selectedPosition)
+  );
+});
+
 
     grid.innerHTML = '';
 
@@ -163,6 +174,7 @@
   // 검색 및 필터
   if (search) search.addEventListener('input', render);
   if (filter) filter.addEventListener('change', render);
+  if (positionFilter) positionFilter.addEventListener('change', render);
 
   // 모달 닫기
   if (modal) {
